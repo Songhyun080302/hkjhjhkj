@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>희애야 생일축하해</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html, body{height:100%;font-family:'Jua', sans-serif;overflow:hidden;}
+
+  body{
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #1b263b 100%);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:50px;
+  }
+
+  .title{
+    font-size:4rem;
+    text-align:center;
+    margin-bottom:50px;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+    z-index:10;
+    position:relative;
+  }
+
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+    max-width:1000px;
+    z-index:10;
+    position:relative;
+  }
+
+  .linkCard{
+    background:rgba(0,0,0,0.5);
+    padding:16px 20px;
+    border-radius:12px;
+    text-align:center;
+    min-width:180px;
+    cursor:pointer;
+    transition:all .2s;
+    text-decoration:none;
+    color:white;
+    font-size:1.1rem;
+    box-shadow:0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  .linkCard:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.1);
+  }
+
+  @media(max-width:600px){
+    .title{font-size:3rem;}
+    .linkCard{min-width:140px;font-size:1rem;}
+  }
+
+  /* 별똥별 */
+  .shooting-star{
+    position:absolute;
+    width:2px;
+    height:100px;
+    background: linear-gradient(45deg, white, rgba(255,255,255,0));
+    opacity:0.8;
+    transform: rotate(45deg);
+    animation: shoot 2s linear forwards;
+  }
+
+  @keyframes shoot{
+    0% {transform: translate(0,0) rotate(45deg); opacity:1;}
+    100% {transform: translate(800px,600px) rotate(45deg); opacity:0;}
+  }
+
+  /* 랜덤 별 반짝임 */
+  .star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle{
+    0%, 100% {opacity:0.3;}
+    50% {opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="title">희애야 생일축하해</div>
+<div class="links" id="videoLinks"></div>
+
+<script>
+  // 링크
+  const videos = [
+    {title:"단체 생일축하 영상", url:"https://youtu.be/1OZtZ2CYjIE"},
+    {title:"영식이의 생일축하영상", url:"https://youtu.be/UQxlaxqhpU4?si=zdtWizVtFsLRpFuA"},
+    {title:"달해의 생일 축하영상", url:""},
+    {title:"아즈키의 생일 축하영상", url:"https://youtu.be/F6vtwLEuRH8?si=NssA1UUNgZL7XCGn"},
+    {title:"생일 미연시", url:"https://happbirthhe.vercel.app/"}
+  ];
+
+  const container = document.getElementById('videoLinks');
+
+  videos.forEach(v=>{
+    const a = document.createElement('a');
+    a.className = 'linkCard';
+    a.href = v.url;
+    a.target = '_blank';
+    a.textContent = v.title;
+    container.appendChild(a);
+  });
+
+  // 랜덤 별 생성
+  const starCount = 100;
+  for(let i=0;i<starCount;i++){
+    let star = document.createElement('div');
+    star.className='star';
+    star.style.top = Math.random()*100 + '%';
+    star.style.left = Math.random()*100 + '%';
+    star.style.width = 1+Math.random()*2+'px';
+    star.style.height = star.style.width;
+    star.style.animationDuration = 1+Math.random()*3+'s';
+    document.body.appendChild(star);
+  }
+
+  // 별똥별 주기적 생성
+  function createShootingStar(){
+    let star = document.createElement('div');
+    star.className='shooting-star';
+    star.style.top = Math.random()*50 + 'px';
+    star.style.left = '-50px';
+    star.style.width = 2 + Math.random()*2 + 'px';
+    star.style.height = 50 + Math.random()*50 + 'px';
+    star.style.animationDuration = 1+Math.random()*2+'s';
+    document.body.appendChild(star);
+    setTimeout(()=>{star.remove()}, 3000);
+  }
+
+  setInterval(createShootingStar, 1000);
+
+</script>
+</body>
+</html>
